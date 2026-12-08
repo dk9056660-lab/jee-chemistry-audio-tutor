@@ -1,21 +1,25 @@
-JEE Chemistry Audio Tutor — Natural AI Voice integration-ready package
+JEE CHEMISTRY AUDIO TUTOR - INSTALLABLE PWA + AI TUTOR
 
-Included:
-- index.html: existing starter lessons + Male/Female AI voice selection + audio controls
-- manifest.webmanifest and sw.js: PWA files
-- netlify/functions/tts.js: secure server-side Sarvam TTS proxy
-- netlify.toml: Netlify publish and Functions configuration
+DEPLOY
+1. Upload this ZIP to a new Netlify deploy or connect the extracted folder to the existing GitHub repository.
+2. In Netlify Site configuration > Environment variables, set SARVAM_API_KEY.
+3. Keep the key only in Netlify. Never put it in index.html or GitHub.
+4. Deploy/redeploy. Open the HTTPS site in Android Chrome and choose Install App / Add to Home Screen.
 
-IMPORTANT:
-1. This package is NOT yet a complete JEE Chemistry course. Existing lesson content remains sample content.
-2. Natural AI Voice requires a Sarvam API key and a Netlify deployment that builds/deploys Functions.
-3. Never put the API key in index.html or any public file.
-4. In Netlify site settings, add environment variable:
-   Key: SARVAM_API_KEY
-   Value: (your Sarvam API key)
-   Then redeploy the site.
-5. Use a parent/guardian's help before creating an account, enabling billing, or adding a paid API key. Check current free credits and pricing first.
-6. Voices configured: Bulbul v3 speaker "shubh" (male) and "priya" (female). API text requests are split into <=2200 character chunks by the browser.
-7. A simple drag-and-drop static deploy may not deploy serverless Functions. Deploy using a Netlify workflow that includes the netlify/functions folder and netlify.toml (for example, a Git-connected build or Netlify CLI). Do not assume the function works until tested after deployment.
+AI TUTOR
+- netlify/functions/tutor.js uses Sarvam Chat Completion API: /v1/chat/completions, model sarvam-105b-conversations.
+- netlify/functions/tts.js provides Sarvam Bulbul v3 voice.
+- Both use the server-side SARVAM_API_KEY. AI requests need internet and may consume paid credits; check the provider dashboard and have a parent/guardian review any billing before enabling paid usage.
 
-The browser sends lesson text to /.netlify/functions/tts. The function sends it to Sarvam API using the server-side SARVAM_API_KEY and returns MP3 audio.
+OFFLINE
+- The PWA shell, chapter list/sample lessons and local notes are cached/stored on the device after first successful online load.
+- AI Tutor and generating new AI voice require internet.
+- Audio generated from the server is not automatically saved for offline playback.
+- Browser storage can be cleared by Android/Chrome; export notes periodically.
+
+IMPORTANT
+This remains a starter content library with short sample lessons, not a complete Class 11 + 12 JEE course or verified full question bank. Add full original chapter content and questions in a separate content expansion before claiming course completion.
+
+
+COURSE UPDATE
+This build includes an offline-accessible structured JEE Main Chemistry course library covering the 20 broad syllabus units: topic checklists, key formulas/rules, one worked concept example, and two self-check questions per unit. It is a study companion, not a replacement for complete textbooks, classroom instruction, official syllabus PDFs, or a full-length verified question bank. Check the current NTA bulletin for final exam-year syllabus changes.

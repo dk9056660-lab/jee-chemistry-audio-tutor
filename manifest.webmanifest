@@ -1,9 +1,16 @@
 {
+  "id": "./index.html",
   "name": "JEE Chemistry Audio Tutor",
-  "short_name": "JEE Audio",
+  "short_name": "JEE Chemistry",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0b1228",
   "theme_color": "#101a3a",
-  "description": "Hindi Hinglish JEE Chemistry audio learning"
+  "description": "Hindi Hinglish JEE Chemistry lessons, AI tutor and offline notes",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
 }
