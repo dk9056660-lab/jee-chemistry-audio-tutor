@@ -3,6 +3,7 @@ exports.handler = async (event) => {
   const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
   if (event.httpMethod !== 'POST') return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
   const apiKey = process.env.GEMINI_API_KEY;
+  const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   if (!apiKey) return { statusCode: 503, headers, body: JSON.stringify({ error: 'GEMINI_API_KEY Netlify environment variable missing hai.' }) };
   try {
     const body = JSON.parse(event.body || '{}');
@@ -16,9 +17,9 @@ exports.handler = async (event) => {
       contents.push({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content.slice(0, 2500) }] });
     }
     contents.push({ role: 'user', parts: [{ text: system + '\n\nStudent question: ' + question }] });
-    const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey), {
+    const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(MODEL) + ':generateContent?key=' + encodeURIComponent(apiKey), {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents, generationConfig: { temperature: 0.3, maxOutputTokens: 1200 } })
+      body: JSON.stringify({ contents, generationConfig: { temperature: 0.3, maxOutputTokens: 2048 } })
     });
     const raw = await response.text();
     let data; try { data = JSON.parse(raw); } catch { return { statusCode: 502, headers, body: JSON.stringify({ error: 'Gemini server se valid JSON nahi mila.' }) }; }
@@ -28,7 +29,7 @@ exports.handler = async (event) => {
     }
     const answer = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
     if (!answer) return { statusCode: 502, headers, body: JSON.stringify({ error: 'Gemini ne jawab nahi diya. Safety block ya quota ho sakta hai.' }) };
-    return { statusCode: 200, headers, body: JSON.stringify({ answer, model: 'gemini-2.5-flash' }) };
+    return { statusCode: 200, headers, body: JSON.stringify({ answer, model: MODEL }) };
   } catch (e) {
     return { statusCode: 500, headers, body: JSON.stringify({ error: 'Tutor server mein temporary error aaya.' }) };
   }
