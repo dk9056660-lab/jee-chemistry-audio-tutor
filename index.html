@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101a3a">
-<meta name="description" content="JEE Chemistry Hindi Hinglish audio learning app">
+<meta name="description" content="Audible JEE: JEE Chemistry Hindi Hinglish audio learning app">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>JEE Chemistry Audio Tutor</title>
+<meta name="apple-mobile-web-app-title" content="Audible JEE">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Audible JEE - Chemistry</title>
 <style>
 :root{--bg:#0b1228;--panel:#131f40;--panel2:#1b2a50;--text:#f4f7ff;--muted:#aab7d5;--accent:#7c9cff;--green:#4bd5ad}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101a3a,#080e20 65%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
@@ -30,42 +32,55 @@ select{background:#0d1935;color:white;border:1px solid #435987;border-radius:10p
 .small{font-size:12px;color:var(--muted)}.empty{padding:24px;text-align:center;color:var(--muted)}
 footer{text-align:center;color:#7f91b9;font-size:12px;padding:22px}
 input:focus,button:focus,select:focus{outline:2px solid #9bb2ff;outline-offset:2px}
+.topic{border-bottom:1px solid #2a3b63;padding:6px 0}.topic:last-child{border:0}
+.topic summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;font-weight:650;color:var(--text)}
+.topic summary::-webkit-details-marker{display:none}
+.sub{display:flex;align-items:center;gap:8px;padding:8px 0 8px 6px;border-top:1px dashed #263760}
+.sub label{flex:1;color:#dbe4ff;font-size:14px;line-height:1.4;display:flex;gap:8px;align-items:flex-start}
+.sub input{margin-top:3px;width:18px;height:18px;flex-shrink:0}.sub.done label{color:#7f91b9;text-decoration:line-through}
+.sub button{padding:7px 10px;font-size:12px}
 @media(min-width:650px){header{padding:30px calc((100% - 720px)/2) 20px}.wrap{padding-left:20px;padding-right:20px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="logo"><span>⚗️</span><span>JEE Chemistry Audio Tutor</span></div>
-<div class="sub">Hindi + Hinglish • Learn by listening • JEE Chemistry</div>
+<div class="logo"><img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:11px"><span>Audible JEE<br><span style="font-size:12px;font-weight:500;color:var(--muted)">Chemistry • Hinglish Audio Tutor</span></span></div>
+<div class="sub">Upload your notes • Hinglish explanations • AI audio tutor</div>
 <div class="controls"><button id="installApp" class="green" hidden>⬇ Install App</button><span class="small" id="networkStatus">Checking connection…</span></div>
 </div></header>
 <main class="wrap">
-<input id="search" class="search" placeholder="Chapter search karein..." aria-label="Search chapters">
-<div class="tabs" id="tabs">
-<button class="tab active" data-subject="Physical">Physical</button>
-<button class="tab" data-subject="Organic">Organic</button>
-<button class="tab" data-subject="Inorganic">Inorganic</button>
-</div>
-<section class="card">
-<h2 id="subjectTitle">Physical Chemistry</h2>
-<p id="subjectDesc">Numerical concepts ko step-by-step samjhein.</p>
-<div id="chapters"></div>
+<section class="card" id="library">
+<h2>📚 JEE Chemistry Topics</h2>
+<p>Class 11 + 12 ke saare chapters aur subtopics. Kisi bhi subtopic par <b>Samjhao</b> dabayein — AI Hinglish mein samjhayega, phir <b>Sunaye</b> se audio sunein.</p>
+<input id="topicSearch" class="search" type="search" placeholder="Topic search karein (jaise: mole, SN1, Nernst)...">
+<div class="tabs" id="topicTabs"></div>
+<p class="small" id="topicProgress"></p>
+<div id="topicList"></div>
 </section>
-<section class="card" id="lessonCard">
-<h2 id="lessonTitle">Aaj ka Audio Lesson</h2>
-<p class="small">Lesson text ko Natural AI Teacher Voice mein sunein. AI voice ke liye Netlify Function aur secure API key setup zaroori hai.</p>
-<div class="lesson" id="lessonText">Kisi chapter ko select karke lesson shuru karein.</div>
+<section class="card" id="lessonCard" hidden>
+<h2 id="lessonTitle">Lesson</h2>
+<div class="controls"><button class="green" id="lessonListen">🔊 Sunaye</button><button class="secondary" id="lessonStop">■ Stop</button><button class="secondary" id="lessonSave">💾 Notes mein save</button></div>
+<p class="small" id="lessonStatus"></p>
+<div class="lesson" id="lessonText"></div>
+</section>
+<section class="card" id="fileReader">
+<h2>📄 File / Photo Reader — Hinglish Audio</h2>
+<p>PDF, photo, TXT ya DOCX upload karein. App text nikalega, use simple Hinglish mein badlega aur AI teacher voice mein sunayega.</p>
+<input id="studyFile" type="file" accept=".pdf,.txt,.docx,image/*" class="search">
 <div class="controls">
-<button class="green" id="play">▶ Play lesson</button>
-<button class="secondary" id="pause">Ⅱ Pause</button>
-<button class="secondary" id="resume">▶ Resume</button>
-<button class="secondary" id="stop">■ Stop</button>
+<button id="extractFile">📖 Read file</button>
+<button class="secondary" id="makeHinglish">Convert to Hinglish</button>
+<button class="green" id="speakFile">🔊 Sunaye</button>
+<button class="secondary" id="stopFile">■ Stop</button>
 </div>
+<p class="small" id="fileStatus">PDF/photo reading aur Hinglish conversion ke liye internet zaroori hai. Apni personal files sirf apne device par select karein.</p>
+<textarea id="fileText" rows="10" style="width:100%;background:#0d1935;color:white;border:1px solid #435987;border-radius:12px;padding:12px" placeholder="File ka nikala hua text yahan dikhega. Zarurat ho to edit kar sakte hain."></textarea>
 <div class="controls">
 <label class="small">Teacher <select id="voice"><option value="shubh">पुरुष शिक्षक</option><option value="priya">महिला शिक्षिका</option></select></label>
 <label class="small">Speed <select id="speed"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
 </div>
-<p class="small" id="voiceNote">Natural AI Voice: Sarvam Bulbul v3. Voice ke liye SARVAM_API_KEY zaroori hai.</p><audio id="aiAudio" controls style="width:100%;margin-top:8px"></audio>
+<p class="small" id="voiceNote">Natural AI Voice: Sarvam Bulbul v3. Voice ke liye SARVAM_API_KEY zaroori hai.</p>
+<audio id="aiAudio" controls style="width:100%;margin-top:8px"></audio>
 </section>
 <section class="card">
 <h2>🎙️ Ask the Tutor</h2>
@@ -82,60 +97,22 @@ input:focus,button:focus,select:focus{outline:2px solid #9bb2ff;outline-offset:2
 <div class="controls"><button id="saveNotes">Save notes</button><button class="secondary" id="downloadNotes">Download notes</button></div><p class="small" id="notesStatus">Notes abhi save nahi hue.</p>
 </section>
 
-<section class="card" id="completeCourse"><h2>📘 Chemistry Book Reader • 20 Study Units</h2><p>NCERT-aligned original study notes: topics, formulas, worked examples aur self-check questions. Yeh NCERT ki verbatim textbook copy nahi hai.</p><div class="controls"><select id="courseFilter"><option value="All">All sections</option><option>Physical</option><option>Inorganic</option><option>Organic</option></select><input id="courseSearch" class="search" style="margin:0;max-width:100%" placeholder="Unit search"></div><div id="courseUnits"></div></section>
+
 <section class="card">
-<h2>📚 Study roadmap</h2>
+<h2>🗺️ Study roadmap</h2>
 <p>1. Concept audio → 2. Notes revise → 3. JEE-level MCQs → 4. Mistake revision.</p>
-<p class="small">Study library: 20 structured chemistry units. Yeh complete NCERT textbook ka replacement nahi hai; official NCERT chapters ke saath padhai ke liye original learning notes hain.</p>
 </section>
 <div class="player"><h3 id="nowPlaying">Audio player ready</h3><div class="small">Screen lock/background playback browser aur device par depend karta hai.</div></div>
 </main>
-<footer>JEE Chemistry Audio Tutor • Installable Offline Study App</footer>
+<footer>Audible JEE • JEE Chemistry Hinglish Audio Tutor</footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.4/tesseract.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="topics.js"></script>
 <script>
-const lessons = {
-Physical:[
-["Some Basic Concepts of Chemistry","Chemistry mein hum matter ki composition, structure aur properties ka study karte hain. Sabse pehla important idea hai mole concept. Ek mole mein Avogadro number, yani six point zero two two into ten power twenty three, particles hote hain. Particles atoms, molecules ya ions ho sakte hain. Number of moles n barabar mass divided by molar mass. Numerical solve karte waqt units zaroor check karein."],
-["Atomic Structure","Atom ke centre mein nucleus hota hai jisme protons aur neutrons hote hain. Electrons nucleus ke around allowed energy levels mein hote hain. Bohr model hydrogen-like species ko explain karta hai. Modern quantum model mein electron ki exact path nahi, balki probability distribution orbital se describe hoti hai. Principal quantum number n shell batata hai; azimuthal quantum number l subshell batata hai."],
-["Chemical Bonding","Atoms stable electronic configuration paane ke liye bonds banate hain. Ionic bond electron transfer se aur covalent bond electron sharing se banta hai. Lewis structure banate waqt total valence electrons count karein, central atom choose karein aur octet rule check karein. Exceptions bhi hoti hain, jaise incomplete octet aur expanded octet."],
-["Chemical Thermodynamics","Thermodynamics energy changes ko study karti hai. System jis part ko study kar rahe hain, aur surroundings baaki universe hai. First law ke according internal energy change delta U equals heat q plus work w. Chemistry sign convention mein system par work positive maana jata hai."],
-["Equilibrium","Chemical equilibrium dynamic hota hai: forward aur reverse reactions ki rates equal hoti hain. Equilibrium constant K products aur reactants ke activities ke ratio se define hota hai. K ka value temperature par depend karta hai. Catalyst equilibrium position nahi badalta, sirf equilibrium tak pahunchne ki speed badhata hai."]
-],
-Organic:[
-["General Organic Chemistry","Organic chemistry carbon compounds ka study hai. Sabse pehle bonding, hybridisation, inductive effect, resonance aur hyperconjugation samjhein. Inductive effect sigma bonds ke through electron displacement hai. Resonance mein electrons delocalise hote hain; actual molecule resonance hybrid hota hai, structures rapidly switch nahi karte."],
-["Isomerism","Isomers ka molecular formula same hota hai lekin arrangement different hota hai. Structural isomerism mein connectivity different hoti hai. Stereoisomerism mein connectivity same hoti hai lekin three-dimensional arrangement different hota hai. Geometrical isomerism ke liye restricted rotation aur suitable groups zaroori hain."],
-["Hydrocarbons","Hydrocarbons mein sirf carbon aur hydrogen hote hain. Alkanes saturated hote hain, alkenes mein carbon-carbon double bond aur alkynes mein triple bond hota hai. Addition reactions generally unsaturated bonds par hoti hain. Reaction mechanism aur reagent conditions ko saath mein yaad karein."],
-["Alcohols, Phenols and Ethers","Alcohols mein hydroxyl group aliphatic carbon se attached hota hai. Phenols mein hydroxyl group directly aromatic ring se attached hota hai. Phenol alcohol se zyada acidic hota hai kyunki phenoxide ion resonance se stabilise hota hai. Ethers mein oxygen do carbon groups ko connect karta hai."],
-["Aldehydes, Ketones and Carboxylic Acids","Aldehydes aur ketones mein carbonyl group hota hai. Aldehyde mein carbonyl carbon par at least ek hydrogen hota hai, ketone mein do carbon groups hote hain. Carboxylic acids mein COOH group hota hai. Nucleophilic addition carbonyl chemistry ka key reaction pattern hai."]
-],
-Inorganic:[
-["Periodic Table and Periodicity","Periodic table mein elements increasing atomic number ke order mein arranged hain. Period mein left se right effective nuclear charge generally badhta hai, isliye atomic radius generally decrease hota hai. Group mein neeche jaane par shells badhti hain aur atomic radius generally increase hota hai. Ionisation enthalpy aur electronegativity ke trends mein exceptions bhi yaad rakhein."],
-["Chemical Bonding and Molecular Structure","VSEPR theory ke according electron pairs ek doosre ko repel karte hain aur molecule aisi geometry adopt karta hai jahan repulsion minimum ho. Lone pair-lone pair repulsion, bond pair-lone pair se stronger hoti hai. Isliye lone pairs bond angles ko reduce kar sakte hain."],
-["Coordination Compounds","Coordination compounds mein central metal atom ya ion ligands se coordinate bonds banata hai. Coordination number directly attached donor atoms ki count hoti hai. Ligands monodentate, bidentate ya polydentate ho sakte hain. Naming mein ligand names aur oxidation state systematically likhte hain."],
-["p-Block Elements","p-block elements groups thirteen se eighteen tak hote hain. Inki chemistry oxidation states, bonding, structure aur trends par based hai. Inert pair effect heavier elements mein lower oxidation state ko relatively stable bana sakta hai. Specific compounds aur reactions ko NCERT ke saath revise karein."],
-["d- and f-Block Elements","d-block elements mein differentiating electron d orbital mein enter karta hai. Transition metals variable oxidation states, coloured ions, complex formation aur catalytic activity show karte hain. Lanthanoids mein 4f orbitals fill hote hain aur lanthanoid contraction important trend hai."]
-]
-};
-const desc={Physical:"Numerical concepts ko step-by-step samjhein.",Organic:"Reaction logic aur mechanisms ko audio mein samjhein.",Inorganic:"NCERT-based trends, bonding aur compounds revise karein."};
-let currentSubject="Physical", currentLesson="", currentTitle="";
-let deferredInstallPrompt=null;
-let chatHistory=[];
 const $=id=>document.getElementById(id);
-function render(){
- $("subjectTitle").textContent=currentSubject+" Chemistry";
- $("subjectDesc").textContent=desc[currentSubject];
- const q=$("search").value.toLowerCase();
- $("chapters").innerHTML="";
- lessons[currentSubject].filter(x=>x[0].toLowerCase().includes(q)).forEach((x,i)=>{
-  const div=document.createElement("div");div.className="chapter";
-  const info=document.createElement("div");info.innerHTML=`<strong>${x[0]}</strong><div class="small">Audio concept lesson • ${currentSubject}</div>`;
-  const b=document.createElement("button");b.textContent="Open";b.onclick=()=>selectLesson(x);
-  div.append(info,b);$("chapters").append(div);
- });
-}
-function selectLesson(x){currentTitle=x[0];currentLesson=x[1]; localStorage.setItem("jee-last-lesson",JSON.stringify({title:x[0],text:x[1]}));$("lessonTitle").textContent=x[0];$("lessonText").textContent=x[1];$("nowPlaying").textContent="Selected: "+x[0];$("lessonCard").scrollIntoView({behavior:"smooth",block:"start"});}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentSubject=b.dataset.subject;render();});
-$("search").addEventListener("input",render);
-
+let chatHistory=[], deferredInstallPrompt=null;
+let currentLesson="", currentTitle="";
 let activeAudio=null, audioQueue=[], queueIndex=0, stopRequested=false;
 function splitForTTS(text, max=2200){
  const parts=[]; let rest=text.trim();
@@ -179,17 +156,104 @@ function speak(text){
  if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;}
  playNextPart();
 }
-$("play").onclick=()=>currentLesson?speak(currentLesson):alert("Pehle chapter open karein.");
-$("pause").onclick=()=>{if(activeAudio)activeAudio.pause();};
-$("resume").onclick=()=>{if(activeAudio)activeAudio.play().catch(()=>{});};
-$("stop").onclick=()=>{stopRequested=true;audioQueue=[];if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;} $("nowPlaying").textContent="Audio stopped";};
+$("stopFile").onclick=()=>{stopRequested=true;audioQueue=[];if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;} $("nowPlaying").textContent="Audio stopped";};
+
+let extractedFileText = "";
+function setFileStatus(msg){ $("fileStatus").textContent=msg; }
+async function extractPDF(file){
+  if(!window.pdfjsLib) throw new Error("PDF reader library load nahi hui. Internet check karein.");
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  let out=[];
+  const limit=Math.min(pdf.numPages,40);
+  for(let n=1;n<=limit;n++){
+    setFileStatus(`PDF padh raha hai: page ${n}/${limit}...`);
+    const page=await pdf.getPage(n);
+    const content=await page.getTextContent();
+    out.push(content.items.map(x=>x.str).join(" "));
+  }
+  const textLen=out.join("").replace(/\s/g,"").length;
+  if(textLen<40*limit){
+    // Scanned PDF: render pages and run OCR
+    if(!window.Tesseract) throw new Error("Scanned PDF ke liye photo reader load nahi hua. Internet check karein.");
+    const ocrLimit=Math.min(pdf.numPages,15);
+    out=[];
+    for(let n=1;n<=ocrLimit;n++){
+      setFileStatus(`Scanned PDF: page ${n}/${ocrLimit} ki OCR ho rahi hai (thoda samay lagega)...`);
+      const page=await pdf.getPage(n);
+      const vp=page.getViewport({scale:2});
+      const canvas=document.createElement("canvas");canvas.width=vp.width;canvas.height=vp.height;
+      await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;
+      const r=await Tesseract.recognize(canvas,"eng+hin");
+      out.push(r.data.text);
+    }
+    if(pdf.numPages>ocrLimit) out.push(`Scanned PDF ke sirf pehle ${ocrLimit} pages padhe gaye. Baaki pages ke liye PDF ko chhote parts mein upload karein.`);
+    return out.join("\n\n");
+  }
+  if(pdf.numPages>limit) out.push(`Baaki ${pdf.numPages-limit} pages skip kiye gaye. Zarurat ho to PDF ko chhote parts mein upload karein.`);
+  return out.join("\n\n");
+}
+async function extractImage(file){
+  if(!window.Tesseract) throw new Error("Photo reader load nahi hua. Internet check karein.");
+  setFileStatus("Photo ke words pehchane ja rahe hain. Thoda samay lag sakta hai...");
+  const result=await Tesseract.recognize(file,"eng+hin",{
+    logger:m=>{if(m.status==="recognizing text")setFileStatus("Photo read ho rahi hai: "+Math.round((m.progress||0)*100)+"%");}
+  });
+  return result.data.text;
+}
+async function extractSelectedFile(){
+  const file=$("studyFile").files[0];
+  if(!file){setFileStatus("Pehle PDF, photo, TXT ya DOCX file choose karein.");return;}
+  if(file.size>15*1024*1024){setFileStatus("File 15 MB se chhoti rakhein.");return;}
+  try{
+    let text="";
+    const name=file.name.toLowerCase();
+    if(file.type==="application/pdf"||name.endsWith(".pdf")) text=await extractPDF(file);
+    else if(file.type.startsWith("image/")) text=await extractImage(file);
+    else if(name.endsWith(".txt")||file.type==="text/plain") text=await file.text();
+    else if(name.endsWith(".docx")){
+      if(!window.mammoth) throw new Error("DOCX reader load nahi hua. Internet check karein.");
+      const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+      text=result.value;
+    } else throw new Error("Is format ko support nahi karte. PDF, photo, TXT ya DOCX use karein.");
+    extractedFileText=text.trim();
+    $("fileText").value=extractedFileText;
+    setFileStatus(extractedFileText?"Text mil gaya. Ab Convert to Hinglish dabayein.":"Text nahi mila. Photo saaf rakhein ya scanned PDF ke pages ko photo ke roop mein upload karein.");
+  }catch(e){setFileStatus("File read nahi hui: "+e.message);}
+}
+async function convertFileToHinglish(){
+  const raw=$("fileText").value.trim();
+  if(!raw){setFileStatus("Pehle file read karein.");return;}
+  $("makeHinglish").disabled=true;
+  try{
+    const chunks=splitForTTS(raw,2200), converted=[];
+    for(let i=0;i<chunks.length;i++){
+      setFileStatus(`Hinglish mein badal raha hai: ${i+1}/${chunks.length}...`);
+      const r=await fetch("/.netlify/functions/tutor",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({question:"Neeche diye gaye study material ko meaning aur facts badle bina simple spoken Hinglish (Roman Hindi + common English Chemistry terms) mein samjha kar likho. Extra facts mat jodo. Sirf converted text do. Material:\\n"+chunks[i]})
+      });
+      const rawResponse=await r.text(); let d;
+      try{d=JSON.parse(rawResponse);}catch(_){throw new Error("AI Tutor Function deploy nahi hui ya valid JSON nahi bhej rahi.");}
+      if(!r.ok) throw new Error(d.error||"Hinglish conversion failed");
+      converted.push(d.answer||"");
+    }
+    $("fileText").value=converted.join("\n\n");
+    setFileStatus("Hinglish ready. Ab Sunaye dabakar audio sunein.");
+  }catch(e){setFileStatus("Hinglish conversion nahi hui: "+e.message);}
+  finally{$("makeHinglish").disabled=false;}
+}
+$("extractFile").onclick=extractSelectedFile;
+$("makeHinglish").onclick=convertFileToHinglish;
+$("speakFile").onclick=()=>speak($("fileText").value);
+
 async function askTutor(){const q=$("question").value.trim();if(!q){$("answer").textContent="Pehle apna sawal likhein.";return;}$("ask").disabled=true;$("tutorStatus").textContent="AI Tutor jawab taiyar kar raha hai... Internet zaroori hai.";try{const r=await fetch("/.netlify/functions/tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:(currentTitle?"Current chapter: "+currentTitle+". ":"")+q,history:chatHistory})});const raw=await r.text();let d;try{d=JSON.parse(raw);}catch(_){if(r.status===404)throw new Error('Netlify Function deploy nahi hui. GitHub mein netlify/functions/tutor.js upload karein aur redeploy karein.');throw new Error('Server ne JSON ke bajay HTML/text bheja (HTTP '+r.status+'). Netlify deploy aur Function logs check karein.');}if(!r.ok)throw new Error(d.error||('AI Tutor unavailable (HTTP '+r.status+')'));$("answer").textContent=d.answer;chatHistory.push({role:"user",content:q},{role:"assistant",content:d.answer});chatHistory=chatHistory.slice(-8);$("tutorStatus").textContent="AI Tutor online • jawab mil gaya. Audio sunne ke liye Listen answer dabayein.";}catch(e){$("tutorStatus").textContent="AI Tutor abhi connect nahi hua: "+e.message+". Internet aur Netlify deployment check karein.";$("answer").textContent="AI jawab nahi mil saka. Aapka sawal Notes mein copy karke baad mein try kar sakte hain.";}finally{$("ask").disabled=false;}}
 $("ask").onclick=askTutor;
 $("clearChat").onclick=()=>{chatHistory=[];$("answer").textContent="Nayi chat shuru karein.";$("tutorStatus").textContent="Chat clear ho gayi.";};
 const savedNotes=localStorage.getItem("jee-chem-notes")||"";$("notes").value=savedNotes;
 $("saveNotes").onclick=()=>{localStorage.setItem("jee-chem-notes",$("notes").value);$("notesStatus").textContent="Notes is device par save ho gaye.";};
 $("downloadNotes").onclick=()=>{const blob=new Blob([$("notes").value],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="My-JEE-Chemistry-Notes.txt";a.click();URL.revokeObjectURL(a.href);};
-const lastLesson=localStorage.getItem("jee-last-lesson");if(lastLesson){try{const l=JSON.parse(lastLesson);currentTitle=l.title;currentLesson=l.text;$("lessonTitle").textContent=l.title;$("lessonText").textContent=l.text;$("nowPlaying").textContent="Last lesson: "+l.title;}catch(e){}}
+
 $("speakAnswer").onclick=()=>speak($("answer").textContent);
 function updateNetwork(){$("networkStatus").textContent=navigator.onLine?"● Online":"● Offline • Saved lessons & notes available";}
 window.addEventListener("online",updateNetwork);window.addEventListener("offline",updateNetwork);updateNetwork();
@@ -198,10 +262,67 @@ $("installApp").onclick=async()=>{if(!deferredInstallPrompt){alert("Chrome menu 
 window.addEventListener("appinstalled",()=>{$("installApp").hidden=true;$("networkStatus").textContent="App installed";});
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 
-const completeCourse = [["Some Basic Concepts in Chemistry", "Physical", "Matter, laws of chemical combination, atomic and molecular masses, mole concept, empirical and molecular formula, stoichiometry, limiting reagent, concentration terms.", "n = given mass / molar mass; N = n × Nₐ; M = moles / volume(L); % composition = (mass of element / molar mass) × 100; PV = nRT (gas stoichiometry link).", "12 g carbon में कितने mol हैं? Molar mass 12 g mol⁻¹, इसलिए n = 12/12 = 1 mol; atoms = 6.022×10²³.", [["18 g H₂O में molecules कितने हैं?", "6.022×10²³"], ["Limiting reagent किसे कहते हैं?", "वह reactant जो सबसे पहले समाप्त होकर product की मात्रा सीमित करे।"]]], ["Atomic Structure", "Physical", "Electromagnetic radiation, photoelectric effect, Bohr model, hydrogen spectrum, de Broglie relation, Heisenberg uncertainty, quantum numbers, orbitals, Aufbau, Pauli and Hund rules, electronic configuration.", "c = νλ; E = hν; λ = h/mv; ΔxΔp ≥ h/4π; Eₙ = −13.6 Z²/n² eV (hydrogen-like species); maximum electrons in shell = 2n².", "n=3 shell में maximum electrons = 2×3² = 18. l के मान 0,1,2 होते हैं; ये s,p,d subshell दर्शाते हैं.", [["p subshell में orbitals कितने?", "3 orbitals"], ["एक orbital में अधिकतम कितने electrons?", "2, opposite spins के साथ।"]]], ["Chemical Bonding and Molecular Structure", "Physical", "Ionic and covalent bonding, Lewis structures, formal charge, resonance, VSEPR, hybridisation, molecular orbital theory, bond order, hydrogen bonding, polarity and dipole moment.", "Formal charge = valence e⁻ − nonbonding e⁻ − ½(bonding e⁻); bond order = (Nᵦ−Nₐ)/2; μ = q×r.", "O₂ का MO bond order 2 होता है; इसलिए O₂ paramagnetic है क्योंकि दो unpaired electrons रहते हैं.", [["NH₃ की shape?", "Trigonal pyramidal"], ["sp hybridisation का ideal angle?", "180°"]]], ["Chemical Thermodynamics", "Physical", "System and surroundings, state functions, heat, work, internal energy, enthalpy, calorimetry, Hess law, entropy, Gibbs energy and spontaneity.", "ΔU = q + w; w = −PₑₓₜΔV; ΔH = ΔU + Δn_gRT; q = mcΔT; ΔG = ΔH − TΔS.", "Constant pressure पर 100 g water को 2°C गर्म करने के लिए q = 100×4.18×2 = 836 J.", [["Spontaneous process के लिए constant T,P पर ΔG?", "ΔG < 0"], ["Hess law किस पर आधारित है?", "Enthalpy एक state function है।"]]], ["Solutions", "Physical", "Types of solutions, concentration, solubility, vapour pressure, Raoult law, ideal and non-ideal solutions, colligative properties, abnormal molar mass and van’t Hoff factor.", "M = n/V; m = n(solute)/kg(solvent); p = x·p°; ΔT_b = iK_bm; ΔT_f = iK_fm; π = iCRT.", "0.1 mol solute in 1 kg solvent: molality = 0.1 m. Colligative properties particle count पर निर्भर करती हैं.", [["Osmotic pressure formula?", "π = iCRT"], ["Colligative property के चार उदाहरण?", "Relative vapour-pressure lowering, boiling-point elevation, freezing-point depression, osmotic pressure."]]], ["Equilibrium", "Physical", "Dynamic equilibrium, law of mass action, Kc and Kp, reaction quotient, Le Chatelier principle, acids and bases, pH, buffers, hydrolysis and solubility product.", "Kp = Kc(RT)^Δn; pH = −log[H⁺]; pOH = −log[OH⁻]; pH+pOH=14 (25°C); K_w=[H⁺][OH⁻]; Ksp ionic product at saturation.", "यदि [H⁺]=10⁻³ M, तो pH=3. Dilution पर weak acid का ionisation सामान्यतः बढ़ता है.", [["Catalyst equilibrium constant बदलता है?", "नहीं"], ["25°C पर neutral solution का pH?", "7"]]], ["Redox Reactions and Electrochemistry", "Physical", "Oxidation number, balancing redox reactions, galvanic and electrolytic cells, electrode potential, Nernst equation, conductance, Kohlrausch law and electrolysis.", "E°cell = E°cathode − E°anode; ΔG°=−nFE°cell; E = E°−(0.0591/n)log Q (298 K); G=1/R; κ=G·l/A; Q=It.", "Cell में E°cathode=0.80 V और E°anode=0.34 V हो तो E°cell=0.46 V.", [["Oxidation anode पर होती है या cathode पर?", "Anode पर"], ["1 Faraday लगभग कितना charge?", "96485 C mol⁻¹ electrons"]]], ["Chemical Kinetics", "Physical", "Rate of reaction, rate law, order and molecularity, integrated rate equations, half-life, Arrhenius equation, activation energy and collision theory.", "Rate = k[A]^m[B]^n; first order k=(2.303/t)log(a/(a−x)); t½=0.693/k; k=Ae^(−Ea/RT).", "First-order reaction का half-life initial concentration पर निर्भर नहीं करता.", [["First order k की unit?", "s⁻¹"], ["Temperature बढ़ने पर सामान्यतः rate constant?", "बढ़ता है"]]], ["Classification of Elements and Periodicity", "Inorganic", "Modern periodic law, electronic configuration, blocks, atomic and ionic radii, ionisation enthalpy, electron gain enthalpy, electronegativity and periodic trends.", "Effective nuclear charge का qualitative idea: Z_eff ≈ Z− shielding. Period में radius सामान्यतः घटता; group में नीचे radius बढ़ता.", "Na और Cl एक period में हैं; सामान्य trend के अनुसार Na का atomic radius बड़ा होता है.", [["सबसे अधिक electronegative element?", "Fluorine"], ["एक period में effective nuclear charge सामान्यतः?", "बढ़ता है"]]], ["p-Block Elements", "Inorganic", "Groups 13–18: electronic configuration, oxidation states, anomalous behaviour of first element, important compounds and trends in hydrides, oxides and halides.", "General valence configuration: ns²np¹ to ns²np⁶ (He: 1s²). Inert-pair effect के कारण heavier p-block elements में lower oxidation state की stability बढ़ सकती है.", "Group 15 में +3 और +5 oxidation states सामान्य हैं; नीचे जाने पर +3 की relative stability बढ़ती है.", [["Group 17 को क्या कहते हैं?", "Halogens"], ["Inert pair effect किसमें अधिक दिखता है?", "भारी p-block elements में"]]], ["d- and f-Block Elements", "Inorganic", "Transition elements, electronic configuration, oxidation states, colour, magnetism, catalysis, complex formation, alloy formation, lanthanoids, actinoids and lanthanoid contraction.", "Spin-only magnetic moment μ = √[n(n+2)] BM, जहाँ n unpaired electrons की संख्या है.", "3 unpaired electrons के लिए μ=√15 ≈ 3.87 BM.", [["Transition-metal ions coloured क्यों हो सकते हैं?", "Partially filled d orbitals में d–d transitions के कारण"], ["Lanthanoid contraction का कारण?", "4f electrons की कमजोर shielding"]]], ["Coordination Compounds", "Inorganic", "Werner theory, ligands, coordination number, oxidation state, nomenclature, isomerism, bonding, crystal-field splitting and applications.", "Oxidation state निकालने में complex का कुल charge = metal oxidation state + ligand charges. Octahedral splitting: t₂g lower, e_g higher.", "[Co(NH₃)₆]Cl₃ में complex ion का charge +3; NH₃ neutral है, इसलिए Co oxidation state +3.", [["Bidentate ligand का उदाहरण?", "en (ethane-1,2-diamine)"], ["Coordination number किसकी संख्या है?", "Metal से directly जुड़े donor atoms की संख्या"]]], ["Purification and Characterisation of Organic Compounds", "Organic", "Crystallisation, sublimation, distillation, differential extraction, chromatography, qualitative detection of N/S/halogens, empirical formula and basic spectroscopy concepts.", "Rf = distance travelled by solute / distance travelled by solvent front. % element = (mass of element in sample / sample mass)×100.", "Chromatography में solvent front 8 cm और spot 4 cm चला: Rf=0.5.", [["Rf की कोई unit होती है?", "नहीं, यह dimensionless ratio है"], ["Fractional distillation कब उपयोगी?", "जब liquids के boiling points पास हों"]]], ["Some Basic Principles of Organic Chemistry", "Organic", "Tetravalency and hybridisation of carbon, structural representations, nomenclature, isomerism, bond fission, electrophiles, nucleophiles, inductive effect, resonance, hyperconjugation and reaction intermediates.", "Degree of unsaturation (DBE) = (2C+2+N−H−X)/2; O और S को formula में ignore करते हैं.", "C₄H₈ के लिए DBE=(2×4+2−8)/2=1; एक ring या double bond संभव.", [["Carbocation electron-deficient है?", "हाँ, यह electrophilic होता है"], ["Resonance structures क्या बदलते हैं?", "Electron arrangement; nuclei की positions वही रहती हैं"]]], ["Hydrocarbons", "Organic", "Alkanes, alkenes, alkynes and aromatic hydrocarbons; preparation, physical properties, substitution, addition, oxidation, ozonolysis and aromatic electrophilic substitution.", "Alkane: CₙH₂ₙ₊₂; acyclic alkene: CₙH₂ₙ; alkyne: CₙH₂ₙ₋₂. Markovnikov rule applies to many HX additions to unsymmetrical alkenes.", "Propene + HBr (peroxide absent) gives mainly 2-bromopropane by Markovnikov addition.", [["Benzene में π electrons कितने?", "6 delocalised π electrons"], ["Alkene का characteristic reaction?", "Electrophilic addition"]]], ["Organic Compounds Containing Halogens", "Organic", "Haloalkanes and haloarenes, nomenclature, C–X bond, nucleophilic substitution SN1/SN2, elimination, reactivity trends and environmental aspects.", "SN2 rate = k[RX][Nu⁻]; SN1 rate = k[RX]. Leaving-group ability and substrate structure affect rate.", "Methyl halides generally SN2 के लिए अनुकूल होते हैं; steric hindrance कम होता है.", [["SN1 में intermediate?", "Carbocation"], ["SN2 में stereochemical result?", "Backside attack से inversion"]]], ["Organic Compounds Containing Oxygen", "Organic", "Alcohols, phenols, ethers, aldehydes, ketones and carboxylic acids; preparation, properties, acidity, oxidation, reduction and characteristic reactions.", "Aldehyde/ketone carbonyl carbon electrophilic होता है. Carboxylic acid acidity conjugate-base resonance stabilisation से जुड़ी है.", "Phenol, ethanol से अधिक acidic है क्योंकि phenoxide ion resonance-stabilised है.", [["Tollens’ test सामान्यतः किसके लिए positive?", "Aldehydes"], ["Ether का functional group?", "R–O–R′"]]], ["Organic Compounds Containing Nitrogen", "Organic", "Amines, classification, nomenclature, basicity, preparation, diazonium salts, reactions and uses of nitrogen-containing organic compounds.", "Amines की basicity solvent, resonance, inductive effect और solvation पर निर्भर करती है; केवल एक universal order याद न करें.", "Aniline में N lone pair benzene ring के साथ resonance में delocalise होता है, इसलिए यह aliphatic amines से कम basic है.", [["Primary amine का general form?", "RNH₂"], ["Diazotisation of aromatic primary amine सामान्यतः किस ताप पर?", "0–5°C"]]], ["Biomolecules", "Organic", "Carbohydrates, glucose, fructose, sucrose, starch, cellulose, amino acids, proteins, enzymes, vitamins, nucleic acids and basic biological roles.", "Amino acids zwitterion बना सकते हैं: ⁺H₃N–CHR–COO⁻. Proteins peptide bonds से जुड़े amino-acid residues की chains हैं.", "Glucose एक aldohexose है; इसमें 6 carbon और aldehyde-derived functionality होती है.", [["Protein की basic building units?", "Amino acids"], ["DNA में sugar?", "2-deoxyribose"]]], ["Principles Related to Practical Chemistry", "Practical", "Detection of functional groups and elements, preparation of inorganic compounds, titrations, salt analysis concepts and chemistry laboratory principles listed for entrance preparation.", "Titration equivalence पर stoichiometric relation लगाएँ: aM₁V₁ = bM₂V₂, जहाँ a,b balanced reaction के coefficients हैं.", "HCl और NaOH 1:1 react करते हैं; 20 mL 0.1 M HCl को neutralise करने के लिए 0.1 M NaOH के 20 mL चाहिए.", [["Phenolphthalein acidic medium में colourless या pink?", "Colourless"], ["Burette reading लेते समय eye position?", "Meniscus के level पर"]]]];
-function renderCompleteCourse(){const box=document.getElementById('courseUnits');if(!box)return;const filter=document.getElementById('courseFilter').value;const q=document.getElementById('courseSearch').value.toLowerCase();box.innerHTML='';completeCourse.filter(u=>(filter==='All'||u[1]===filter)&&u[0].toLowerCase().includes(q)).forEach((u,i)=>{const d=document.createElement('details');d.className='chapter card';d.style.display='block';const h=document.createElement('summary');h.innerHTML='<strong>'+u[0]+'</strong> <span class="tag">'+u[1]+'</span>';d.append(h);const body=document.createElement('div');body.className='lesson';body.innerHTML='<h3>Topics to master</h3><p>'+u[2]+'</p><h3>Key formulas / rules</h3><p>'+u[3]+'</p><h3>Worked concept example</h3><p>'+u[4]+'</p><h3>Self-check</h3>';u[5].forEach(qa=>{const det=document.createElement('details');const sm=document.createElement('summary');sm.textContent=qa[0];const ans=document.createElement('p');ans.textContent='Answer: '+qa[1];det.append(sm,ans);body.append(det)});const use=document.createElement('button');use.textContent='Open in lesson reader';use.onclick=()=>{const text='Topics: '+u[2]+'\n\nKey formulas: '+u[3]+'\n\nExample: '+u[4];selectLesson([u[0],text]);};body.append(use);d.append(body);box.append(d);});}
-document.getElementById('courseFilter').addEventListener('change',renderCompleteCourse);document.getElementById('courseSearch').addEventListener('input',renderCompleteCourse);renderCompleteCourse();
 
-render();
+
+// ---------- Topic library ----------
+const LS_DONE="jee-chem-done";
+let doneSet=new Set();try{doneSet=new Set(JSON.parse(localStorage.getItem(LS_DONE)||"[]"));}catch(_){}
+let activeGroup=Object.keys(JEE_TOPICS)[0];
+function saveDone(){try{localStorage.setItem(LS_DONE,JSON.stringify([...doneSet]));}catch(_){}}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function renderTabs(){
+  $("topicTabs").innerHTML=Object.keys(JEE_TOPICS).map(g=>`<button class="tab${g===activeGroup?" active":""}" data-g="${g}">${g} (${JEE_TOPICS[g].length})</button>`).join("");
+  $("topicTabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{activeGroup=b.dataset.g;$("topicSearch").value="";renderTopics();});
+}
+function renderTopics(){
+  renderTabs();
+  const q=$("topicSearch").value.trim().toLowerCase();
+  const groups=q?Object.keys(JEE_TOPICS):[activeGroup];
+  let html="",total=0,done=0;
+  Object.keys(JEE_TOPICS).forEach(g=>JEE_TOPICS[g].forEach((c,ci)=>c[2].forEach((_,si)=>{total++;if(doneSet.has(g+"|"+ci+"|"+si))done++;})));
+  groups.forEach(g=>JEE_TOPICS[g].forEach((c,ci)=>{
+    const subs=c[2].map((t,si)=>({t,si}));
+    const chapMatch=c[0].toLowerCase().includes(q);
+    const shown=q&&!chapMatch?subs.filter(x=>x.t.toLowerCase().includes(q)):subs;
+    if(!shown.length)return;
+    const d=subs.filter(x=>doneSet.has(g+"|"+ci+"|"+x.si)).length;
+    html+=`<details class="topic"${q?" open":""}><summary><span>${esc(c[0])}<br><span class="tag">Class ${c[1]}${q?" • "+g:""}</span></span><span class="small">${d}/${subs.length}</span></summary>
+    <div class="sub"><label>Poora chapter ka overview</label><button class="secondary" data-g="${g}" data-c="${ci}" data-s="-1">Samjhao</button></div>`+
+    shown.map(x=>{const id=g+"|"+ci+"|"+x.si;return `<div class="sub${doneSet.has(id)?" done":""}"><label><input type="checkbox" data-id="${id}"${doneSet.has(id)?" checked":""}><span>${esc(x.t)}</span></label><button data-g="${g}" data-c="${ci}" data-s="${x.si}">Samjhao</button></div>`;}).join("")+`</details>`;
+  }));
+  $("topicList").innerHTML=html||'<div class="empty">Koi topic nahi mila.</div>';
+  $("topicProgress").textContent=`Progress: ${done}/${total} subtopics complete`;
+  $("topicList").querySelectorAll("input[type=checkbox]").forEach(cb=>cb.onchange=()=>{
+    cb.checked?doneSet.add(cb.dataset.id):doneSet.delete(cb.dataset.id);saveDone();
+    const open=[...$("topicList").querySelectorAll("details[open]")].map(x=>x.querySelector("summary span").firstChild.textContent);
+    renderTopics();
+    $("topicList").querySelectorAll("details").forEach(x=>{if(open.includes(x.querySelector("summary span").firstChild.textContent))x.open=true;});
+  });
+  $("topicList").querySelectorAll("button[data-g]").forEach(b=>b.onclick=()=>explainTopic(b.dataset.g,+b.dataset.c,+b.dataset.s));
+}
+async function explainTopic(g,ci,si){
+  const chap=JEE_TOPICS[g][ci], sub=si>=0?chap[2][si]:null;
+  const title=sub?`${chap[0]} → ${sub}`:`${chap[0]} (overview)`;
+  currentTitle=title;
+  $("lessonCard").hidden=false;$("lessonTitle").textContent=title;$("lessonText").textContent="";
+  $("lessonStatus").textContent="AI lesson taiyar kar raha hai... Internet zaroori hai.";
+  $("lessonCard").scrollIntoView({behavior:"smooth",block:"start"});
+  const prompt=sub
+    ?`JEE Chemistry, Class ${chap[1]}, chapter "${chap[0]}", topic "${sub}". Isse simple spoken Hinglish mein samjhao: concept, important formulas/reactions, 1 solved JEE-style example, aur common galtiyan. Bahut lamba mat likho (about 400 words).`
+    :`JEE Chemistry, Class ${chap[1]}, chapter "${chap[0]}". Is poore chapter ka short Hinglish overview do: kya padhna hai, important topics (${chap[2].join("; ")}), JEE mein kya zyada poochha jata hai, aur study order. About 350 words.`;
+  try{
+    const r=await fetch("/.netlify/functions/tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:prompt})});
+    const raw=await r.text();let d;
+    try{d=JSON.parse(raw);}catch(_){throw new Error("Netlify Function deploy nahi hui (HTTP "+r.status+").");}
+    if(!r.ok)throw new Error(d.error||"AI unavailable");
+    currentLesson=d.answer;$("lessonText").textContent=d.answer;
+    $("lessonStatus").textContent="Lesson ready. Sunne ke liye Sunaye dabayein.";
+  }catch(e){$("lessonStatus").textContent="Lesson nahi bana: "+e.message;}
+}
+$("lessonListen").onclick=()=>speak($("lessonText").textContent);
+$("lessonStop").onclick=()=>$("stopFile").click();
+$("lessonSave").onclick=()=>{const t=$("lessonText").textContent.trim();if(!t)return;$("notes").value=($("notes").value?$("notes").value+"\n\n":"")+"## "+$("lessonTitle").textContent+"\n"+t;try{localStorage.setItem("jee-chem-notes",$("notes").value);}catch(_){}$("lessonStatus").textContent="Notes mein save ho gaya.";};
+$("topicSearch").oninput=renderTopics;
+renderTopics();
 </script>
 </body></html>

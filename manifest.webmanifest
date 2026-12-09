@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "JEE Chemistry Audio Tutor",
-  "short_name": "JEE Chemistry",
+  "name": "Audible JEE - Chemistry",
+  "short_name": "Audible JEE",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
